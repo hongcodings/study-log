@@ -4,7 +4,6 @@ const $ = id => document.getElementById(id);
 const KEY = 'study-log.v1';
 const PAL = ['#ff5a36','#f5a524','#12a594','#2d9cdb','#7b61ff','#e8508f','#5b6475','#8ac926'];
 const GRAY = '#9aa1b2';
-const PRESETS = ['국어','영어','수학','사회','과학','한국사'];
 const I = {
   play: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>',
   pause: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="5" width="4" height="14" rx="1.2" fill="currentColor"/><rect x="13.5" y="5" width="4" height="14" rx="1.2" fill="currentColor"/></svg>',
@@ -148,10 +147,6 @@ function renderSubs() {
   $('editBtn').textContent = editing ? '완료' : '편집';
   $('editBtn').disabled = !L.length && !editing;
   $('emptyMsg').hidden = L.length > 0;
-  const names = new Set(L.map(([, s]) => s.name));
-  const left = PRESETS.filter(p => !names.has(p));
-  $('presetBox').hidden = !left.length || editing;
-  $('chips').innerHTML = left.map(p => '<button type="button">' + esc(p) + '</button>').join('');
   if (!(editing && box.contains(document.activeElement) && document.activeElement.tagName === 'INPUT')) {
     box.innerHTML = L.map(([id, s]) => {
       if (editing) return '<li class="sub edit" data-id="' + esc(id) + '"><button type="button" class="sw" data-act="col" style="background:' + col(s.color) + '" aria-label="색 바꾸기"></button><input class="field rn" data-act="rn" value="' + esc(s.name) + '" maxlength="20" aria-label="과목 이름"><button type="button" class="del" data-act="del">삭제</button></li>';
@@ -372,11 +367,6 @@ $('addForm').addEventListener('submit', e => {
   e.preventDefault();
   const c = document.querySelector('input[name=col]:checked');
   addSub($('newName').value, c ? c.value : PAL[0]); $('newName').value = '';
-});
-$('chips').addEventListener('click', e => {
-  const b = e.target.closest('button'); if (!b) return;
-  const used = new Set(activeSubs().map(([, s]) => s.color));
-  addSub(b.textContent, PAL.find(c => !used.has(c)) || PAL[0]);
 });
 $('runBar').addEventListener('click', openTimer);
 $('tClose').addEventListener('click', () => closeTimer());

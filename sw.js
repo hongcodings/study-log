@@ -1,6 +1,6 @@
 // 앱 파일을 폰에 저장해 두고, 인터넷이 없어도 열리게 하는 파일이에요.
 // 앱을 고칠 때마다 아래 버전 이름을 바꿔요.
-const V = 'study-log-1.1.0';
+const V = 'study-log-1.1.1';
 const FILES = ['./', './index.html', './style.css', './app.js', './manifest.webmanifest',
   './icon-192.png', './icon-512.png', './icon-maskable.png'];
 
