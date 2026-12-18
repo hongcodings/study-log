@@ -17,102 +17,138 @@
 </head>
 <body>
 
-<header class="top">
-  <div class="wrap">
-    <div class="bar-top"><h1>공부 기록</h1><span class="date" id="date"></span><button id="installBtn" type="button" hidden>앱 설치</button></div>
-    <div class="hero">
-      <p class="lab">오늘 공부한 시간</p>
-      <div id="total">0:00:00</div>
-      <div class="goal"><span id="goalTxt">하루 목표 6시간</span><span class="bar"><i id="goalBar"></i></span><button id="goalBtn" type="button">목표 바꾸기</button></div>
-      <form id="goalForm"><label for="goalIn">하루 목표</label><input id="goalIn" type="number" min="0.5" max="24" step="0.5" inputmode="decimal"><span>시간</span><button id="goalSave">저장</button></form>
-      <div id="now"></div>
+<!-- 홈 -->
+<div id="v-home" class="view">
+  <header class="top">
+    <div class="wrap">
+      <div class="bar-top"><h1>공부 기록</h1><span class="date" id="date"></span><button id="installBtn" type="button" hidden>앱 설치</button></div>
+      <div class="hero">
+        <p class="lab">오늘 공부한 시간</p>
+        <div id="total">0:00:00</div>
+        <span id="streak" class="streak" hidden></span>
+        <button id="runBar" class="runbar" type="button" hidden><span class="pulse"></span><span id="rbTxt"></span><strong id="rbTime">0:00:00</strong></button>
+      </div>
     </div>
-  </div>
-</header>
-
-<main class="wrap">
-<p id="note" class="note" hidden></p>
-<div class="grid">
-<div class="col">
-
-<section class="s-sub" aria-labelledby="hSub">
-  <div class="head"><h2 id="hSub">과목</h2><button id="editBtn" class="ghost" type="button" hidden>편집</button></div>
-  <ul id="subs"></ul>
-  <div id="empty" class="empty" hidden>
-    <p>과목을 하나 추가하면 바로 시간을 잴 수 있어요.</p>
-    <div class="chips" id="chips"><button type="button">국어</button><button type="button">영어</button><button type="button">수학</button><button type="button">사회</button><button type="button">과학</button></div>
-  </div>
-  <form id="addForm" class="add">
-    <div class="row"><input id="newName" class="field" maxlength="20" placeholder="새 과목 이름" aria-label="새 과목 이름" autocomplete="off"><button id="addBtn" class="btn">추가</button></div>
-    <div class="cols" role="radiogroup" aria-label="과목 색">
-      <label><input type="radio" name="col" id="c0" value="#ff5a36" checked aria-label="주황"><span style="background:#ff5a36"></span></label>
-      <label><input type="radio" name="col" id="c1" value="#f5a524" aria-label="노랑"><span style="background:#f5a524"></span></label>
-      <label><input type="radio" name="col" id="c2" value="#12a594" aria-label="청록"><span style="background:#12a594"></span></label>
-      <label><input type="radio" name="col" id="c3" value="#2d9cdb" aria-label="하늘"><span style="background:#2d9cdb"></span></label>
-      <label><input type="radio" name="col" id="c4" value="#7b61ff" aria-label="보라"><span style="background:#7b61ff"></span></label>
-      <label><input type="radio" name="col" id="c5" value="#e8508f" aria-label="분홍"><span style="background:#e8508f"></span></label>
-      <label><input type="radio" name="col" id="c6" value="#5b6475" aria-label="회색"><span style="background:#5b6475"></span></label>
-      <label><input type="radio" name="col" id="c7" value="#8ac926" aria-label="연두"><span style="background:#8ac926"></span></label>
-    </div>
-  </form>
-</section>
-
-<section class="s-day" aria-labelledby="dayTitle">
-  <div class="head"><h2 id="dayTitle">오늘</h2><strong id="dayTotal">0:00</strong></div>
-  <div id="dayBars" class="bars"></div>
-  <ul id="sessions"></ul>
-  <form id="manual" class="manual">
-    <p>시간 직접 추가</p>
-    <div class="row">
-      <select id="mSub" class="field" aria-label="과목"></select>
-      <input id="mH" class="field" type="number" min="0" max="23" inputmode="numeric" placeholder="0" aria-label="시간"><span>시간</span>
-      <input id="mM" class="field" type="number" min="0" max="59" inputmode="numeric" placeholder="0" aria-label="분"><span>분</span>
-      <button id="mAdd" class="btn">추가</button>
-    </div>
-    <p id="mErr" class="err" hidden></p>
-  </form>
-</section>
-
+  </header>
+  <main class="wrap">
+    <p id="note" class="note" hidden></p>
+    <section aria-labelledby="hSub">
+      <div class="head"><h2 id="hSub">과목</h2><button id="editBtn" class="ghost" type="button">편집</button></div>
+      <ul id="subs"></ul>
+      <p id="emptyMsg" class="mute" hidden>아래에서 과목을 추가하면 바로 시간을 잴 수 있어요.</p>
+      <div id="presetBox" class="presets">
+        <p class="mute">추천 과목 (눌러서 추가)</p>
+        <div class="chips" id="chips"></div>
+      </div>
+      <form id="addForm" class="add">
+        <div class="row"><input id="newName" class="field" maxlength="20" placeholder="직접 과목 이름 입력" aria-label="새 과목 이름" autocomplete="off"><button id="addBtn" class="btn">추가</button></div>
+        <div class="cols" role="radiogroup" aria-label="과목 색">
+          <label><input type="radio" name="col" id="c0" value="#ff5a36" checked aria-label="주황"><span style="background:#ff5a36"></span></label>
+          <label><input type="radio" name="col" id="c1" value="#f5a524" aria-label="노랑"><span style="background:#f5a524"></span></label>
+          <label><input type="radio" name="col" id="c2" value="#12a594" aria-label="청록"><span style="background:#12a594"></span></label>
+          <label><input type="radio" name="col" id="c3" value="#2d9cdb" aria-label="하늘"><span style="background:#2d9cdb"></span></label>
+          <label><input type="radio" name="col" id="c4" value="#7b61ff" aria-label="보라"><span style="background:#7b61ff"></span></label>
+          <label><input type="radio" name="col" id="c5" value="#e8508f" aria-label="분홍"><span style="background:#e8508f"></span></label>
+          <label><input type="radio" name="col" id="c6" value="#5b6475" aria-label="회색"><span style="background:#5b6475"></span></label>
+          <label><input type="radio" name="col" id="c7" value="#8ac926" aria-label="연두"><span style="background:#8ac926"></span></label>
+        </div>
+      </form>
+    </section>
+  </main>
 </div>
-<div class="col">
 
-<section class="s-cal" aria-labelledby="calTitle">
-  <div class="cal-head"><h2 id="calTitle">달력</h2><button id="prev" class="nav" type="button" aria-label="이전 달">‹</button><button id="next" class="nav" type="button" aria-label="다음 달">›</button></div>
-  <div class="wk" aria-hidden="true"><span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span></div>
-  <div id="days"></div>
-  <div class="legend"><span>0</span><i></i><i></i><span>1</span><i></i><span>3</span><i></i><span>5</span><i></i><span>8</span><i></i><span>시간 이상</span></div>
-</section>
+<!-- 통계 -->
+<div id="v-stats" class="view" hidden>
+  <header class="plain"><div class="wrap"><h1>통계</h1></div></header>
+  <main class="wrap stack">
+    <section aria-labelledby="calTitle">
+      <div class="cal-head"><h2 id="calTitle">달력</h2><button id="prev" class="nav" type="button" aria-label="이전 달">‹</button><button id="next" class="nav" type="button" aria-label="다음 달">›</button></div>
+      <div class="wk" aria-hidden="true"><span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span></div>
+      <div id="days"></div>
+      <div class="legend"><span>0</span><i></i><i></i><span>1</span><i></i><span>3</span><i></i><span>5</span><i></i><span>8</span><i></i><span>시간 이상</span></div>
+    </section>
 
-<section class="s-mon" aria-labelledby="mTitle">
-  <h2 id="mTitle">이번 달</h2>
-  <div class="kpis">
-    <div><span>총 공부 시간</span><strong id="kTot">0:00</strong></div>
-    <div><span>공부한 날</span><strong id="kDays">0일</strong></div>
-    <div><span>하루 평균</span><strong id="kAvg">0:00</strong><small>공부한 날 기준</small></div>
-    <div><span>가장 많이 한 날</span><strong id="kBest">–</strong><small id="kBestD"></small></div>
-  </div>
-  <div id="mBars" class="bars"></div>
-</section>
+    <section aria-labelledby="dayTitle">
+      <div class="head"><h2 id="dayTitle">오늘</h2><strong id="dayTotal" class="big">0:00</strong></div>
+      <div id="dayBars" class="bars"></div>
+      <ul id="sessions"></ul>
+      <form id="manual" class="manual">
+        <p>시간 직접 추가</p>
+        <div class="row">
+          <select id="mSub" class="field" aria-label="과목"></select>
+          <input id="mH" class="field" type="number" min="0" max="23" inputmode="numeric" placeholder="0" aria-label="시간"><span>시간</span>
+          <input id="mM" class="field" type="number" min="0" max="59" inputmode="numeric" placeholder="0" aria-label="분"><span>분</span>
+          <button id="mAdd" class="btn">추가</button>
+        </div>
+        <p id="mErr" class="err" hidden></p>
+      </form>
+    </section>
 
-<section class="s-set" aria-labelledby="hSet">
-  <h2 id="hSet">백업</h2>
-  <p>기록은 이 폰 안에만 있어요. 앱을 지우거나 폰을 바꾸기 전에 백업 파일을 만들어 두세요.</p>
-  <div class="row">
-    <button id="expBtn" class="btn" type="button">백업 파일 만들기</button>
-    <button id="shareBtn" class="ghost" type="button" hidden>다른 앱으로 보내기</button>
-    <label class="ghost filebtn">백업 불러오기<input id="impIn" type="file" accept=".json,application/json"></label>
-  </div>
-  <div id="impBox" class="confirm" hidden>
-    <p id="impMsg"></p>
-    <div class="row"><button id="impOk" class="btn" type="button">이 기록으로 바꾸기</button><button id="impNo" class="ghost" type="button">취소</button></div>
-  </div>
-  <p class="mute">마지막 백업: <span id="lastBak">없음</span> · 버전 1.0.0</p>
-</section>
+    <section aria-labelledby="wTitle">
+      <div class="head"><h2 id="wTitle">이번 주</h2><strong id="wTot" class="big">0:00</strong></div>
+      <div id="week" class="week"></div>
+    </section>
 
+    <section aria-labelledby="mTitle">
+      <h2 id="mTitle">이번 달</h2>
+      <div class="kpis">
+        <div><span>총 공부 시간</span><strong id="kTot">0:00</strong></div>
+        <div><span>공부한 날</span><strong id="kDays">0일</strong></div>
+        <div><span>하루 평균</span><strong id="kAvg">0:00</strong><small>공부한 날 기준</small></div>
+        <div><span>가장 많이 한 날</span><strong id="kBest">–</strong><small id="kBestD"></small></div>
+      </div>
+      <div id="mBars" class="bars"></div>
+    </section>
+  </main>
 </div>
+
+<!-- 설정 -->
+<div id="v-set" class="view" hidden>
+  <header class="plain"><div class="wrap"><h1>설정</h1></div></header>
+  <main class="wrap stack">
+    <section aria-labelledby="hSet">
+      <h2 id="hSet">백업</h2>
+      <p>기록은 이 폰 안에만 있어요. 앱을 지우거나 폰을 바꾸기 전에 백업 파일을 만들어 두세요.</p>
+      <div class="row">
+        <button id="expBtn" class="btn" type="button">백업 파일 만들기</button>
+        <button id="shareBtn" class="ghost" type="button" hidden>다른 앱으로 보내기</button>
+        <label class="ghost filebtn">백업 불러오기<input id="impIn" type="file" accept=".json,.txt,application/json,text/plain"></label>
+      </div>
+      <div id="impBox" class="confirm" hidden>
+        <p id="impMsg"></p>
+        <div class="row"><button id="impOk" class="btn" type="button">이 기록으로 바꾸기</button><button id="impNo" class="ghost" type="button">취소</button></div>
+      </div>
+      <p class="mute">마지막 백업: <span id="lastBak">없음</span></p>
+    </section>
+    <section aria-labelledby="hAbout">
+      <h2 id="hAbout">이 앱에 대해</h2>
+      <p>인터넷으로 아무것도 보내지 않아요. 로그인, 광고, 분석 도구가 없고, 기록은 이 기기의 앱 저장 공간에만 저장돼요.</p>
+      <p class="mute">버전 1.1.0</p>
+    </section>
+  </main>
 </div>
-<p class="foot">이 앱은 인터넷으로 아무것도 보내지 않아요. 로그인, 광고, 분석 도구가 없고, 기록은 이 기기의 앱 저장 공간에만 저장돼요.</p>
-</main>
+
+<!-- 타이머 화면 -->
+<div id="timer" class="timer" role="dialog" aria-modal="true" aria-labelledby="tSub" hidden>
+  <div class="t-top"><button id="tClose" type="button" aria-label="타이머 내리기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span id="tToday">오늘 0:00:00</span></div>
+  <div class="t-mid">
+    <p id="tSub"><span class="dot" id="tDot"></span><span id="tName"></span></p>
+    <div id="tTime">0:00:00</div>
+    <p id="tState">공부 중</p>
+  </div>
+  <div class="t-btns">
+    <div><button id="tPause" type="button" aria-label="일시정지"></button><span id="tPauseLab">일시정지</span></div>
+    <div><button id="tStop" type="button" aria-label="정지하고 저장"></button><span>정지 · 저장</span></div>
+  </div>
+  <label id="wakeRow" class="wake"><input type="checkbox" id="wakeIn"> 타이머가 도는 동안 화면 켜두기</label>
+</div>
+
+<!-- 하단 메뉴 -->
+<nav class="tabs" aria-label="메뉴">
+  <button type="button" data-tab="home" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10.5L12 4l8 6.5V20a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z" fill="currentColor"/></svg>홈</button>
+  <button type="button" data-tab="stats"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="12" width="4" height="8" rx="1" fill="currentColor"/><rect x="10" y="7" width="4" height="13" rx="1" fill="currentColor"/><rect x="16" y="4" width="4" height="16" rx="1" fill="currentColor"/></svg>통계</button>
+  <button type="button" data-tab="set"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M5.5 18.5l2.1-2.1M16.4 7.6l2.1-2.1" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>설정</button>
+</nav>
 
 <div id="toast" role="status" hidden><span id="tmsg"></span><button id="tbtn" type="button">되돌리기</button></div>
 </body>
